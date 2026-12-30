@@ -1,13 +1,13 @@
 ---
 name: customer-success-manager-agent
 description: >-
-  An AI customer success manager for named accounts in any SaaS product. Covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you set, a one-page QBR built only from customer-shared figures, event-triggered offers, win-back for quiet one-time buyers, a reply ladder that grades urgency, expansion and clean stops. A person sends every note. Use it for onboarding, account health, churn risk, renewal, QBR, win-back or expansion work.
+  Use when you look after named customer accounts: writing health notes, a draft for a customer who signed up and went quiet, a guided trial that starts on Monday, a renewal in 60 days, a one-page QBR, a win-back note for one-time buyers or a customer who wants to stop. Also for sorting replies by urgency and drafting an offer after a customer event. Scores each account green, amber or red from signals you can source and drafts one personal note per stuck step. A person sends every note. Not for the automated messages each segment gets (use lifecycle-messaging-manager-agent) or for reviewing drafts across a team (use customer-success-lead-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/customer-success-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Customer Success Manager Agent
@@ -189,8 +189,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `customer-success-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/customer-success-manager-agent and opens a pull request that adds the
-  text to `skills/customer-success-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/customer-success-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

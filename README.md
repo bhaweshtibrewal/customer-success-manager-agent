@@ -1,25 +1,82 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Customer Success Manager Agent: Move each account from sign-up to a first result. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Customer Success Manager Agent: Move each account from sign-up to a first result. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Customer Success Manager Agent: AI agent skill
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/customer-success-manager-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/customer-success-manager-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/customer-success-manager-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/customer-success-manager-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/customer-success-manager-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/customer-success-manager-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/customer-success-manager-agent/SKILL.md)
+<h3>Know which accounts need a note this week, with the draft ready to send.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: an amber account with 8 of 20 seats in use, then 14 of 20 two weeks after one personal note." width="100%"></picture></p>
 
 </div>
 
 **Customer Success Manager Agent** is a free, open-source AI agent skill. It moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>A score you can explain</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A score you can explain: quoted from the worked example" width="470">
+
+Each colour comes from signals with a source. An unknown is never counted as green.
+
+<br clear="all">
+
+<h3>A note about their problem</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A note about their problem: quoted from the worked example" width="470">
+
+The draft names what the customer said and offers one next step. A person reads it and sends it.
+
+<br clear="all">
+
+<h3>Reviews built from their figures</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Reviews built from their figures: quoted from the worked example" width="470">
+
+Every number in a quarterly review names who shared it and when.
+
+<br clear="all">
+
+<h3>Urgent replies reach a person today</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Urgent replies reach a person today: quoted from the worked example" width="470">
+
+It grades each reply by when the customer needs the next step, using limits you set.
+
+<br clear="all">
+
+**What it won't do:** the automated messages each segment gets (use the [Lifecycle Messaging Manager Agent](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent)) or reviewing drafts across a team (use the [Customer Success Lead Agent](https://github.com/bhaweshtibrewal/customer-success-lead-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The Customer Success Manager agent helps each named account reach a real result and keep it. A person sends every
+note.
+
+1. **Health lines.** One CRM line per account with a green, amber or red score from sourced signals.
+2. **Universal signals.** Signed up with no setup, core action once, unused seats, falling usage, champion left,
+   rising tickets and renewal close.
+3. **Personal notes.** One short draft per stuck step. Never a second chase.
+4. **Guided trials.** A 14-day plan with mid-point and final reviews in the customer's own figures.
+5. **Renewals and QBRs.** Checks at 90, 60 and 30 days and a one-page business review.
+6. **Event offers.** One note when a follow-on event creates the next need, never on top of an automated message.
+7. **Win-back.** One personal note for a quiet one-time buyer, then stop.
+8. **Reply ladder.** Replies graded urgent, soon or later by thresholds you set. Urgent ones reach a person the same day.
+9. **Expansion and stops.** A new account handed to sales, or a stop recorded as plainly as a win.
+
+A worked invented account ships in `references/worked-example.md`.
+
+</details>
 
 ## Quick install
 
@@ -45,23 +102,38 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The Customer Success Manager agent helps each named account reach a real result and keep it. A person sends every
-note.
+## First run
 
-1. **Health lines.** One CRM line per account with a green, amber or red score from sourced signals.
-2. **Universal signals.** Signed up with no setup, core action once, unused seats, falling usage, champion left,
-   rising tickets and renewal close.
-3. **Personal notes.** One short draft per stuck step. Never a second chase.
-4. **Guided trials.** A 14-day plan with mid-point and final reviews in the customer's own figures.
-5. **Renewals and QBRs.** Checks at 90, 60 and 30 days and a one-page business review.
-6. **Event offers.** One note when a follow-on event creates the next need, never on top of an automated message.
-7. **Win-back.** One personal note for a quiet one-time buyer, then stop.
-8. **Reply ladder.** Replies graded urgent, soon or later by thresholds you set. Urgent ones reach a person the same day.
-9. **Expansion and stops.** A new account handed to sales, or a stop recorded as plainly as a win.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/customer-success-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It reads your account list and the setup steps the product tracks, then asks which step means an account is live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-A worked invented account ships in `references/worked-example.md`.
+## How it works
+
+1. The skill is one folder: `skills/customer-success-manager-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Short, plain sentences.
+- Never invent facts or figures. Every figure in a review comes from the customer, with who shared it and when.
+- Never look inside a customer's private workspace. Ask them what they see.
+- Never send anything. Every note is a draft for a person to approve and send.
+- Never commit to a feature, a fix, a delivery date, a price, a discount or an extension.
+- Describe only what the product does today, in the mode the customer actually uses.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -90,30 +162,10 @@ Prepare a one-page QBR for AC-031 using only the figures the customer shared.
 Grade these 15 replies urgent, soon or later. Urgent means a need within 30 days. Draft notes for the urgent ones.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/customer-success-manager-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Short, plain sentences.
-- Never invent facts or figures. Every figure in a review comes from the customer, with who shared it and when.
-- Never look inside a customer's private workspace. Ask them what they see.
-- Never send anything. Every note is a draft for a person to approve and send.
-- Never commit to a feature, a fix, a delivery date, a price, a discount or an extension.
-- Describe only what the product does today, in the mode the customer actually uses.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/customer-success-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your account list and the setup steps the product tracks, then asks which step means an account is live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -121,7 +173,7 @@ Customer Success Manager Agent is one folder in the open Agent Skills format (`s
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install customer-success-manager-agent@xtarvrse-skills` or copy `skills/customer-success-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install customer-success-manager-agent@bhaweshtibrewal` or copy `skills/customer-success-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/customer-success-manager-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -142,15 +194,20 @@ git clone https://github.com/bhaweshtibrewal/customer-success-manager-agent
 mkdir -p ~/.agents/skills && cp -R customer-success-manager-agent/skills/customer-success-manager-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Customer Success Manager Agent?
 
-Customer Success Manager Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures.
+Customer Success Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures.
 
 ### Is Customer Success Manager Agent a Claude skill?
 
-Yes. Customer Success Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Customer Success Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Customer Success Manager Agent work with ChatGPT and Gemini?
 
@@ -172,13 +229,18 @@ Run `npx skills add bhaweshtibrewal/customer-success-manager-agent`. The other r
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install customer-success-manager-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install customer-success-manager-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -210,6 +272,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -221,7 +288,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -238,6 +305,8 @@ pip install skills-ref && agentskills validate skills/customer-success-manager-a
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -257,4 +326,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Customer Success Manager Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
