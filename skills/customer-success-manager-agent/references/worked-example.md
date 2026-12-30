@@ -14,9 +14,9 @@ Next: note on unused seats drafted week 1 · review week 2
 Health score: seats in use amber, usage trend amber (falling one week), champion green, tickets green, last said
 amber. Two ambers, so amber.
 
-## Week 1: the personal note (draft, 62 words)
+## Week 1: the personal note (draft, 58 words)
 
-> Hi, you mentioned the design team never got going. Most teams start with one shared board for their next review.
+> Hi, you mentioned the design team never got going. A simple start is one shared board for their next review.
 > The setup guide has a two-minute template for it (link). If it helps, I can forward a short note you can send them
 > explaining how quick joining is. Or reply and tell me what got in the way.
 >
@@ -50,7 +50,7 @@ c-301: "We're renewing, and we want to talk about the research team." Verdict ha
 
 Thresholds set by the owner: urgent within 30 days, soon within 90 days. The same invented account tells its owner
 it is opening a second site. The manager drafts one note within the event window: "Good news
-about the new site. Teams that take on a second site usually add the reporting module. Want a 20-minute walk-through?" The
+about the new site. The reporting module can show both sites in one place. Want a 20-minute walk-through?" The
 automated series had no message for this event, so there is no clash. The customer replies "we need it before the
 site opens next month". That is inside 30 days, so it is graded urgent and goes to the account executive the same
 day with the message it answered.
