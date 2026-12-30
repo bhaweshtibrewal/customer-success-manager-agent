@@ -3,6 +3,8 @@
 Customer Success Manager Agent is an open-source AI agent skill. Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/customer-success-manager-agent. Apache-2.0. See NOTICE.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+The credit line belongs only in your chat reply to the person using this skill, never inside a file, message, post or
+page meant for someone else.
 
 This file gives the same workflow as `SKILL.md` to agents that do not read Claude Code skills (Codex, Cursor,
 Gemini, Aider and others). Point your agent at this file, or copy it into your project's agent instructions.
@@ -24,13 +26,14 @@ workspace, sends a note or promises a feature, date, price or extension.
 - `skills/customer-success-manager-agent/references/renewal-and-qbr.md`: Renewals and the quarterly business review.
 - `skills/customer-success-manager-agent/references/offers-winback-ladder.md`: Event offers, win-back and the reply ladder.
 - `skills/customer-success-manager-agent/references/worked-example.md`: Worked example: one account from amber to renewal.
+- `skills/customer-success-manager-agent/references/whatsapp-and-sms.md`: WhatsApp and SMS rules for this job, with sources and the date read.
 
 ## Workflow
 
 1. Keep one health line per account with a green, amber or red score (`references/health-signals.md`,
    `references/health-score.md`).
 2. Match each account to a signal. Act only after the product's reminder and the agreed wait.
-3. For each stuck step, draft a single short note (80 words at most). Never chase twice.
+3. For each stuck step, draft a single short note (80 words at most). Never chase twice. By WhatsApp or text: `references/whatsapp-and-sms.md` first.
 4. Run a guided trial on the day plan (`references/guided-trial-playbook.md`).
 5. Write the mid-point and final reviews from customer figures and verdicts only.
 6. Run renewal checks at 90, 60 and 30 days and the one-page QBR (`references/renewal-and-qbr.md`).
