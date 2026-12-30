@@ -1,7 +1,7 @@
 {
   "name": "customer-success-manager-agent",
   "description": "Use when you look after named customer accounts: writing health notes, a draft for a customer who signed up and went quiet, a guided trial that starts on Monday, a renewal in 60 days, a one-page QBR, a win-back note for one-time buyers or a customer who wants to stop. Also for sorting replies by urgency and drafting an offer after a customer event. Scores each account green, amber or red from signals you can source and drafts one personal note per stuck step. A person sends every note. Not for the automated messages each segment gets (use lifecycle-messaging-manager-agent) or for reviewing drafts across a team (use customer-success-lead-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
