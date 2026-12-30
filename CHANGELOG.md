@@ -2,6 +2,16 @@
 
 All notable changes to Customer success manager are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/week.py` picks one of eight notes per account from a CSV and lists who waits and who must be left alone:
+  people who said no, people who just got a message and people who already got this same note. Tests included.
+- New: `references/founder-mode.md` is a 30-minute week for under 50 accounts with real default day counts, the eight notes
+  and what to say about price, a pause and a refund.
+- Changed: a founder who is account manager, support and sales at once is the default. Handing price and renewals to somebody
+  else is now the case for a team.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,22 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Customer Success Manager Agent** is a free, open-source AI agent skill. It moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Who gets a note this week, and who must be left alone?** One CSV of accounts, one run:
+
+```text
+$ python3 scripts/week.py scripts/accounts.csv --today 2026-09-07
+SEND THIS WEEK (5 of 5)
+  AC-034  note 7, renewal: renews in 43 days, last used 26 days ago: version B
+  AC-038  note 3, used once: used once, 28 days ago
+...
+DO NOT WRITE
+  AC-035  last used 21 days ago. Note 5 went out 7 days ago and changed nothing. Call once or let it go
+  AC-039  asked not to be written to
+```
+
+Eight notes are ready to send and the whole routine takes 30 minutes a week for under 50 accounts. Run it inside
+`skills/customer-success-manager-agent/`.
 
 <h3>A score you can explain</h3>
 
@@ -63,16 +79,17 @@ It grades each reply by when the customer needs the next step, using limits you 
 The Customer Success Manager agent helps each named account reach a real result and keep it. A person sends every
 note.
 
-1. **Health lines.** One CRM line per account with a green, amber or red score from sourced signals.
-2. **Universal signals.** Signed up with no setup, core action once, unused seats, falling usage, champion left,
+1. **The week.** `scripts/week.py` picks one note per account and keeps you from chasing anybody twice.
+2. **Health lines.** One CRM line per account with a green, amber or red score from sourced signals.
+3. **Universal signals.** Signed up with no setup, core action once, unused seats, falling usage, champion left,
    rising tickets and renewal close.
-3. **Personal notes.** One short draft per stuck step. Never a second chase.
-4. **Guided trials.** A 14-day plan with mid-point and final reviews in the customer's own figures.
-5. **Renewals and QBRs.** Checks at 90, 60 and 30 days and a one-page business review.
-6. **Event offers.** One note when a follow-on event creates the next need, never on top of an automated message.
-7. **Win-back.** One personal note for a quiet one-time buyer, then stop.
-8. **Reply ladder.** Replies graded urgent, soon or later by thresholds you set. Urgent ones reach a person the same day.
-9. **Expansion and stops.** A new account handed to sales, or a stop recorded as plainly as a win.
+4. **Eight notes.** From the first step to a win-back, with an honest renewal note for people who hardly use it.
+5. **Guided trials.** A 14-day plan with mid-point and final reviews in the customer's own figures.
+6. **Renewals and QBRs.** Checks at 90, 60 and 30 days and a one-page business review.
+7. **Event offers.** One note when a follow-on event creates the next need, never on top of an automated message.
+8. **Win-back.** One personal note for a quiet one-time buyer, then stop.
+9. **Reply ladder.** Replies graded urgent, soon or later by thresholds you set. Urgent ones reach a person the same day.
+10. **Expansion and stops.** A new account from an existing one, or a stop recorded as plainly as a win.
 
 A worked invented account ships in `references/worked-example.md`.
 
@@ -107,28 +124,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/customer-success-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your account list and the setup steps the product tracks, then asks which step means an account is live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/customer-success-manager-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. They are where the account list is, which step means a customer is live and after how many quiet days you worry. Skip any question, or say "reconfigure" later. No secrets are stored, only
+environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/customer-success-manager-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/customer-success-manager-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Short, plain sentences.
-- Never invent facts or figures. Every figure in a review comes from the customer, with who shared it and when.
+- Never invent facts or figures. Every figure in a review comes from the customer or your own records, with its date.
 - Never look inside a customer's private workspace. Ask them what they see.
 - Never send anything. Every note is a draft for a person to approve and send.
-- Never commit to a feature, a fix, a delivery date, a price, a discount or an extension.
-- Describe only what the product does today, in the mode the customer actually uses.
+- Never promise a feature, a fix, a date, a price or a discount the founder has not decided.
+- Never chase twice. The same note does not go out again within 90 days.
 
 </details>
 
@@ -283,6 +299,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/customer-success-manager-agent/SKILL.md          the workflow (Agent Skills format)
 skills/customer-success-manager-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
+skills/customer-success-manager-agent/scripts/   the script the skill runs, with sample data beside it
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -300,6 +318,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/customer-success-manager-agent   # the skills-ref package installs agentskills
 ```
 
