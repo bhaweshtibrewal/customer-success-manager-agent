@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Customer Success Manager Agent: Move each account from sign-up to a first result. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Customer Success Manager Agent: Know who gets a note this week and who must be left alone. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Customer Success Manager Agent: AI agent skill
 
-<h3>Know which accounts need a note this week, with the draft ready to send.</h3>
+<h3>Know who gets a note this week and who must be left alone.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: an amber account with 8 of 20 seats in use, then 14 of 20 two weeks after one personal note." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of week.py on invented accounts: five get a note with the reason, one has to wait and two must not be written to." width="100%"></picture></p>
 
 </div>
 
@@ -23,33 +23,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A score you can explain</h3>
+<h3>It says who to leave alone</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A score you can explain: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="It says who to leave alone: a captured run" width="470">
 
-Each colour comes from signals with a source. An unknown is never counted as green.
-
-<br clear="all">
-
-<h3>A note about their problem</h3>
-
-<img align="right" src="assets/row-2.svg" alt="A note about their problem: quoted from the worked example" width="470">
-
-The draft names what the customer said and offers one next step. A person reads it and sends it.
+Somebody who said no or already got this note is not written to again.
 
 <br clear="all">
 
-<h3>Reviews built from their figures</h3>
+<h3>A note that lets people go</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Reviews built from their figures: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="A note that lets people go: quoted from the worked example" width="470">
 
-Every number in a quarterly review names who shared it and when.
+Eight notes are written out. None of them chases.
 
 <br clear="all">
 
 <h3>Urgent replies reach a person today</h3>
 
-<img align="right" src="assets/row-4.svg" alt="Urgent replies reach a person today: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Urgent replies reach a person today: quoted from the worked example" width="470">
 
 It grades each reply by when the customer needs the next step, using limits you set.
 
@@ -92,6 +84,21 @@ note.
 10. **Expansion and stops.** A new account from an existing one, or a stop recorded as plainly as a win.
 
 A worked invented account ships in `references/worked-example.md`.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/customer-success-manager-agent
+cd customer-success-manager-agent/skills/customer-success-manager-agent
+python3 scripts/week.py scripts/accounts.csv --today 2026-09-07
+python3 scripts/week.py scripts/accounts.csv --today 2026-09-07 | grep -A 2 "DO NOT"
+```
 
 </details>
 
