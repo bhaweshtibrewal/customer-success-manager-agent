@@ -1,6 +1,6 @@
 # Customer Success Manager Agent
 
-> Customer Success Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you. Free under Apache-2.0.
+> Customer Success Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know who gets a note this week and who must be left alone. Picks one note per account, keeps you from chasing anybody twice and scores health from signals you can source. A person sends every note. Free under Apache-2.0.
 
 Customer Success Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/customer-success-manager-agent. Apache-2.0. See NOTICE.
