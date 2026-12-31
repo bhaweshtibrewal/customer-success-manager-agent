@@ -19,25 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Customer Success Manager Agent** is a free, open-source AI agent skill. It moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Customer Success Manager Agent** is a free, open-source AI agent skill. It picks who gets one of eight notes this week and who must be left alone. It also moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**Who gets a note this week, and who must be left alone?** One CSV of accounts, one run:
-
-```text
-$ python3 scripts/week.py scripts/accounts.csv --today 2026-09-07
-SEND THIS WEEK (5 of 5)
-  AC-034  note 7, renewal: renews in 43 days, last used 26 days ago: version B
-  AC-038  note 3, used once: used once, 28 days ago
-...
-DO NOT WRITE
-  AC-035  last used 21 days ago. Note 5 went out 7 days ago and changed nothing. Call once or let it go
-  AC-039  asked not to be written to
-```
-
-Eight notes are ready to send and the whole routine takes 30 minutes a week for under 50 accounts. Run it inside
-`skills/customer-success-manager-agent/`.
 
 <h3>A score you can explain</h3>
 
@@ -75,6 +59,22 @@ It grades each reply by when the customer needs the next step, using limits you 
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**Who gets a note this week, and who must be left alone?** One CSV of accounts, one run:
+
+```text
+$ python3 scripts/week.py scripts/accounts.csv --today 2026-09-07
+SEND THIS WEEK (5 of 5)
+  AC-034  note 7, renewal: renews in 43 days, last used 26 days ago: version B
+  AC-038  note 3, used once: used once, 28 days ago
+...
+DO NOT WRITE
+  AC-035  last used 21 days ago. Note 5 went out 7 days ago and changed nothing. Call once or let it go
+  AC-039  asked not to be written to
+```
+
+Eight notes are ready to send and the whole routine takes 30 minutes a week for under 50 accounts. Run it inside
+`skills/customer-success-manager-agent/`.
 
 The Customer Success Manager agent helps each named account reach a real result and keep it. A person sends every
 note.
@@ -219,7 +219,7 @@ mkdir -p ~/.agents/skills && cp -R customer-success-manager-agent/skills/custome
 
 ### What is Customer Success Manager Agent?
 
-Customer Success Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures.
+Customer Success Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It picks who gets one of eight notes this week and who must be left alone. It also moves each account from sign-up to a first result with health notes, one note per stuck step and guided trials reviewed on customer figures.
 
 ### Is Customer Success Manager Agent a Claude skill?
 
