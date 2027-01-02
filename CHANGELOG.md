@@ -2,6 +2,14 @@
 
 All notable changes to Customer success manager are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- Fixed: `week.py` ignored a column called "Do not write" or "do-not-write" without a word, so people who had said no were on the list to
+  get a note. Spaces and hyphens in column names are read like underscores now.
+- Fixed: the win-back note says "I will not write again about this", but the script offered it again after 90 days. It goes out once now.
+  Somebody who came back and left again can get it again.
+- Fixed: `1.000` uses was read as one use, so a busy account got the "used once" note. The script asks about such a number now.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

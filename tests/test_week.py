@@ -83,3 +83,25 @@ def test_limit():
     rows = "".join(f"A{i},2026-01-01,40,2026-08-10,,,,,,{i},\n" for i in range(1, 8))
     rc, out, _ = run(HEAD + rows, "--max", "3")
     assert rc == 0 and "(3 of 7)" in out and out.index("A7") < out.index("A5") < out.index("NEXT WEEK") < out.index("A4")
+
+
+# Found by running the script on ordinary exports on 2027-01-02.
+def test_column_names_with_spaces_are_not_dropped():
+    head = "ID,Signed up,Uses total,Last use,Renews on,Last note,Last note on,Do not write,Contact\n"
+    rc, out, _ = run(head + "A1,2026-01-01,40,2026-08-10,,,,yes,\n")
+    assert rc == 0 and "DO NOT WRITE" in out and "(0 of 0)" in out, out
+    rc, out, _ = run(head.replace("Do not write", "do-not-write") + "A1,2026-01-01,40,2026-08-10,,,,yes,\n")
+    assert rc == 0 and "(0 of 0)" in out, out
+
+
+def test_win_back_goes_out_once():
+    rc, out, _ = run(HEAD + "A1,2025-01-01,40,2026-01-10,,8,2026-04-01,,,,\n")
+    assert rc == 0 and "(0 of 0)" in out and "DO NOT WRITE" in out, out
+    # they came back after it and left again: that is a new story
+    rc, out, _ = run(HEAD + "A1,2025-01-01,40,2026-06-10,,8,2026-04-01,,,,\n")
+    assert rc == 0 and "note 8, win-back" in out, out
+
+
+def test_a_dot_for_thousands_is_asked_about():
+    rc, out, _ = run(HEAD + "A1,2026-01-01,1.000,2026-08-28,,,,,,,\nA2,2026-01-01,140.0,2026-09-06,,,,,,,\n")
+    assert rc == 2 and "uses_total can be read two ways" in out and "used once" not in out and "A2" in out, out

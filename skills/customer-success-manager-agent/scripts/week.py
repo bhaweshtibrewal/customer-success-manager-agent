@@ -39,6 +39,8 @@ def number(row, col, whole=True):
         text = re.sub(r"^[^\d\-+.,(]+", "", text)
     if not text:
         return None
+    if whole and re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", text):
+        raise BadRow(f"{col} can be read two ways: {text}. Write it without the dot")
     if not re.fullmatch(r"(\d+|\d{1,3}(,\d{3})+)(\.\d+)?", text) or (whole and not float(text.replace(",", "")).is_integer()):
         raise BadRow(f"{col} is not a {'whole ' if whole else ''}number")
     return float(text.replace(",", ""))
@@ -133,7 +135,8 @@ def decide(row, today, order=None, quiet=14, winback=60):
         return "stop", None, "asked not to be written to"
     if note is None:
         return "fine", None, why
-    if sent == note and (today - sent_on).days < 90:
+    once = note == 8 and sent == 8 and date(row.get("last_use"), "last_use", order) <= sent_on  # a win-back is never a series
+    if sent == note and ((today - sent_on).days < 90 or once):
         return "stop", note, f"{why}. Note {note} went out {(today - sent_on).days} days ago and changed nothing. Call once or let it go"
     free = max(d + dt.timedelta(n) for d, n in ((sent_on, 7), (auto, 3), (today, 0)) if d)
     if free > today:
@@ -156,7 +159,7 @@ def main(argv=None):
             raise BadRow("--max and --quiet must be 1 or more and --winback above --quiet")
         with open(a.file, encoding="utf-8-sig", newline="") as fh:
             reader = csv.DictReader(fh)
-            reader.fieldnames = head = [h.strip().lower() for h in reader.fieldnames or []]
+            reader.fieldnames = head = [re.sub(r"[\s-]+", "_", h.strip().lower()) for h in reader.fieldnames or []]
             rows = [(reader.line_num, r) for r in reader if any((v or "").strip() for v in r.values() if isinstance(v, str))]
     except (OSError, UnicodeDecodeError, csv.Error, BadRow) as e:
         print(f"week: cannot start: {e if isinstance(e, BadRow) else e.__class__.__name__ + ' while reading the file'}", file=sys.stderr)
